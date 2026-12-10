@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
+const path = require('path');
 const { downloadImage } = require('./remote-image');
 
 // Optional packages (the server still runs without them):
@@ -372,7 +373,16 @@ app.post('/api/postcards', async (req, res) => {
     serverError(res, err);
   }
 });
+// ---------------------------------------------------------------------------------------------
+// Frontend Static Files (提供前端網頁畫面，並保護後端原始碼不被下載)
+// ---------------------------------------------------------------------------------------------
+app.use('/assets', express.static(path.join(__dirname, 'assets'), { maxAge: '1y', immutable: true }));
+app.get('/favicon.svg', (req, res) => res.sendFile(path.join(__dirname, 'favicon.svg')));
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
 
 app.listen(PORT, () => {
   console.log(`後端伺服器正在運行於 http://localhost:${PORT}`);
 });
+
