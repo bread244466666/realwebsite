@@ -1,0 +1,19 @@
+{
+  "name": "realwebsite",
+  "private": true,
+  "scripts": {
+    "build": "npm install --prefix build-tools && npm run build --prefix build-tools",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "hono": "^4.6.0"
+  },
+  "devDependencies": {
+    "wrangler": "^3.90.0"
+  }
+}
+
