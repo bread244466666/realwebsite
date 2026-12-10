@@ -90,7 +90,6 @@ const Postcard = mongoose.model('Postcard', postcardSchema);
 mongoose.connect(MONGODB_URI)
   .then(async () => {
     console.log('成功連線至 MongoDB 資料庫 (postcard)');
-    await Postcard.collection.createIndex({ _id: -1 });
     backfillThumbs().catch((e) => console.error('[thumbs] backfill stopped:', e.message));
   })
   .catch((err) => console.error('MongoDB 連線失敗:', err));
